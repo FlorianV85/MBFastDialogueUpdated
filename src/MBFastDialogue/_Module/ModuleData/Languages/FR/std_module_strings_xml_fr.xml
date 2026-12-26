@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Français" />
+    </tags>
+    <strings>
+        <string id="mbfastdialogue_capture_or_free_heroes" text="Capturer ou libérer les héros" />
+        <string id="mbfastdialogue_capture_them_all" text="Tous les capturer" />
+        <string id="mbfastdialogue_free_them_all" text="Tous les laisser libres" />
+        <string id="mbfastdialogue_kill_them_all" text="Tous les tuer" />
+        <string id="mbfastdialogue_capture_hero" text="Capturer {HERO}" />
+        <string id="mbfastdialogue_free_hero" text="Laisser libre {HERO}" />
+        <string id="mbfastdialogue_kill_hero" text="Tuer {HERO}" />
+    </strings>
+</base>

@@ -21,7 +21,7 @@ namespace MBFastDialogue
     {
         public static FastDialogueSubModule? Instance { get; private set; }
 
-        private Settings _settings = new Settings();
+        public Settings Settings = new Settings();
         private InputKey _toggleKey = InputKey.X;
         private Harmony? _harmony;
         public bool Running { get; private set; } = true;
@@ -47,8 +47,8 @@ namespace MBFastDialogue
 
         private void InitializeSettings()
         {
-            _settings = LoadSettingsFor<Settings>(ModuleConstants.ModuleName) ?? new Settings();
-            _toggleKey = Enum.TryParse(_settings.ToggleKey, out InputKey key) ? key : InputKey.X;
+            Settings = LoadSettingsFor<Settings>(ModuleConstants.ModuleName) ?? new Settings();
+            _toggleKey = Enum.TryParse(Settings.ToggleKey, out InputKey key) ? key : InputKey.X;
             Running = true;
         }
 
@@ -68,7 +68,7 @@ namespace MBFastDialogue
         protected override void OnBeforeInitialModuleScreenSetAsRoot()
         {
             var message =
-                $"Loaded {ModuleConstants.ModuleName}. Toggle: CTRL + {_settings?.ToggleKey ?? "X"}";
+                $"Loaded {ModuleConstants.ModuleName}. Toggle: CTRL + {Settings?.ToggleKey ?? "X"}";
             InformationManager.DisplayMessage(
                 new InformationMessage(message, Color.FromUint(4282569842U))
             );
@@ -76,23 +76,29 @@ namespace MBFastDialogue
 
         protected override void OnGameStart(Game game, IGameStarter gameStarter)
         {
-            if (game.GameType is Campaign && gameStarter is CampaignGameStarter campaignGameStarter)
+            if (
+                game.GameType is not Campaign
+                || gameStarter is not CampaignGameStarter campaignGameStarter
+            )
             {
-                campaignGameStarter.AddBehavior(new FastDialogueCampaignBehaviorBase());
+                return;
             }
+
+            campaignGameStarter.AddBehavior(new FastDialogueCampaignBehaviorBase());
+            campaignGameStarter.AddBehavior(new FastHeroCaptureDialogueCampaignBehavior());
         }
 
         public bool IsPatternWhitelisted(string name)
         {
             if (
-                _settings?.Whitelist?.WhitelistPatterns == null
-                || _settings.Whitelist.WhitelistPatterns.Count == 0
+                Settings?.Whitelist?.WhitelistPatterns == null
+                || Settings.Whitelist.WhitelistPatterns.Count == 0
             )
             {
                 return true;
             }
 
-            var patterns = _settings.Whitelist.WhitelistPatterns;
+            var patterns = Settings.Whitelist.WhitelistPatterns;
             return patterns.Any(name.Contains);
         }
 

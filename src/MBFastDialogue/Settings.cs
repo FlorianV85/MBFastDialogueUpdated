@@ -10,6 +10,9 @@ namespace MBFastDialogue
 
         [XmlElement("toggle_key")]
         public string ToggleKey { get; set; } = "X";
+
+        [XmlElement("fast_hero_capture")]
+        public bool IsFastHeroCaptureEnabled { get; set; } = true;
     }
 
     public class Whitelist
