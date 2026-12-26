@@ -283,7 +283,7 @@ namespace MBFastDialogue
             foreach (var victim in victims)
             {
                 MBInformationManager.ShowSceneNotification(
-#if  v134 || v135 || v136 || v137 || v138 || v139 || v1310 || v1311 || v1312 || v1313 || v1314 || v140 || v141 || v142 || v143 || v144 || v145 || v146 || v147 || v148
+#if  v134 || v135 || v136 || v137 || v138 || v139 || v1310 || v1311 || v1312 || v1313 || v1314 || v1315 || v140 || v141 || v142 || v143 || v144 || v145 || v146 || v147 || v148
                     HeroExecutionSceneNotificationData.CreateForPlayerExecutingHero(
                         victim,
                         null
