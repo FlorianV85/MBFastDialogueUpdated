@@ -1,7 +1,7 @@
 ---------------------------------------------------------------------------------------------------
 Version: 4.3.0
 Game Versions: v1.3.4->v1.3.15/ v1.4.x/ v1.5.x
-* NEW FEATURE: Added a fast dialogue that skips conversations with defeated lords. You can choose to capture, free or kill them all, or choose individually for each one. To disable this feature, set “fast_hero_capture” to “false” in the mod's settings.xml.
+* NEW FEATURE: Added a fast dialogue that skips conversations with defeated lords. You can choose to capture, free or kill them all, or choose individually for each one. Can be disabled in mod's settings.xml.
 ---------------------------------------------------------------------------------------------------
 Version: 4.2.0
 Game Versions: v1.3.4->v1.3.15/ v1.4.x/ v1.5.x
