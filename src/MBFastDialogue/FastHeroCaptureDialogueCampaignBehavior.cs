@@ -68,7 +68,7 @@ namespace MBFastDialogue
                 MenuId,
                 "{=mbfastdialogue_capture_or_free_heroes}Capture or Free Heroes",
                 _ => { },
-                overlay: GameMenu.MenuOverlayType.Encounter
+                overlay: GameMenu.MenuOverlayType.None
             );
             
             starter.AddGameMenuOption(
