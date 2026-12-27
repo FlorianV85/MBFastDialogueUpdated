@@ -64,6 +64,13 @@ namespace MBFastDialogue
 
         private void OnSessionLaunched(CampaignGameStarter starter)
         {
+            starter.AddGameMenu(
+                MenuId,
+                "{=mbfastdialogue_capture_or_free_heroes}Capture or Free Heroes",
+                _ => { },
+                overlay: GameMenu.MenuOverlayType.Encounter
+            );
+            
             starter.AddGameMenuOption(
                 MenuId,
                 $"{MenuId}_talk",
@@ -81,13 +88,6 @@ namespace MBFastDialogue
                 isLeave: false,
                 index: -1,
                 isRepeatable: false
-            );
-
-            starter.AddGameMenu(
-                MenuId,
-                "{=mbfastdialogue_capture_or_free_heroes}Capture or Free Heroes",
-                _ => { },
-                overlay: GameMenu.MenuOverlayType.Encounter
             );
 
             starter.AddGameMenuOption(
