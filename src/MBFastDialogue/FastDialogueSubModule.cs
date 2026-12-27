@@ -5,6 +5,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using HarmonyLib;
 using MBFastDialogue.Constants;
+using MCM.Internal.Extensions;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.InputSystem;
@@ -21,7 +22,6 @@ namespace MBFastDialogue
     {
         public static FastDialogueSubModule? Instance { get; private set; }
 
-        public Settings Settings = new Settings();
         private InputKey _toggleKey = InputKey.X;
         private Harmony? _harmony;
         public bool Running { get; private set; } = true;
@@ -47,8 +47,10 @@ namespace MBFastDialogue
 
         private void InitializeSettings()
         {
-            Settings = LoadSettingsFor<Settings>(ModuleConstants.ModuleName) ?? new Settings();
-            _toggleKey = Enum.TryParse(Settings.ToggleKey, out InputKey key) ? key : InputKey.X;
+            // Settings = LoadSettingsFor<Settings>(ModuleConstants.ModuleName) ?? new Settings();
+            _toggleKey = Enum.TryParse(Settings.Instance!.ToggleKey.SelectedValue, out InputKey key)
+                ? key
+                : InputKey.X;
             Running = true;
         }
 
@@ -68,7 +70,7 @@ namespace MBFastDialogue
         protected override void OnBeforeInitialModuleScreenSetAsRoot()
         {
             var message =
-                $"Loaded {ModuleConstants.ModuleName}. Toggle: CTRL + {Settings?.ToggleKey ?? "X"}";
+                $"Loaded {ModuleConstants.ModuleName}. Toggle: CTRL + {Settings.Instance?.ToggleKey.SelectedValue ?? "X"}";
             InformationManager.DisplayMessage(
                 new InformationMessage(message, Color.FromUint(4282569842U))
             );
@@ -85,21 +87,17 @@ namespace MBFastDialogue
             }
 
             campaignGameStarter.AddBehavior(new FastDialogueCampaignBehaviorBase());
-            campaignGameStarter.AddBehavior(new FastHeroCaptureDialogueCampaignBehavior());
+
+            if (Settings.Instance!.IsFastHeroCaptureEnabled)
+            {
+                campaignGameStarter.AddBehavior(new FastHeroCaptureDialogueCampaignBehavior());
+            }
         }
 
         public bool IsPatternWhitelisted(string name)
         {
-            if (
-                Settings?.Whitelist?.WhitelistPatterns == null
-                || Settings.Whitelist.WhitelistPatterns.Count == 0
-            )
-            {
-                return true;
-            }
-
-            var patterns = Settings.Whitelist.WhitelistPatterns;
-            return patterns.Any(name.Contains);
+            var whitelistPatterns = Settings.GetWhitelistPatterns();
+            return whitelistPatterns.Count == 0 || whitelistPatterns.Any(name.Contains);
         }
 
         protected override void OnApplicationTick(float dt)
@@ -124,46 +122,6 @@ namespace MBFastDialogue
         {
             return (Input.IsKeyDown(InputKey.LeftControl) || Input.IsKeyDown(InputKey.RightControl))
                 && Input.IsKeyPressed(_toggleKey);
-        }
-
-        private static T? LoadSettingsFor<T>(string moduleName)
-            where T : class
-        {
-            var settingsPath = Path.Combine(BasePath.Name, "Modules", moduleName, "settings.xml");
-
-            if (!File.Exists(settingsPath))
-            {
-                return null;
-            }
-
-            try
-            {
-                using (var reader = XmlReader.Create(settingsPath))
-                {
-                    if (reader.MoveToContent() != XmlNodeType.Element)
-                    {
-                        return null;
-                    }
-
-                    var root = new XmlRootAttribute()
-                    {
-                        ElementName = moduleName + ".Settings",
-                        IsNullable = true,
-                    };
-
-                    if (reader.Name != root.ElementName)
-                    {
-                        return null;
-                    }
-
-                    var serialiser = new XmlSerializer(typeof(T), root);
-                    return serialiser.Deserialize(reader) as T;
-                }
-            }
-            catch
-            {
-                return null;
-            }
         }
     }
 }

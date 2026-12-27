@@ -18,6 +18,8 @@
         <BUTRModuleLoaderVersion>1.0.1.50</BUTRModuleLoaderVersion>
         <!--Harmony Extensions Version-->
         <HarmonyExtensionsVersion>3.2.0.77</HarmonyExtensionsVersion>
+        <!--MCM Version-->
+        <MCMVersion>5.13.1</MCMVersion>
     </PropertyGroup>
     <PropertyGroup>
         <TargetFramework>net472</TargetFramework>

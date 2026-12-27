@@ -12,6 +12,7 @@
 	<Url value="https://www.nexusmods.com/mountandblade2bannerlord/mods/4607" />
 	<DependedModules>
 		<DependedModule Id="Bannerlord.Harmony" DependentVersion="v$harmonyversion$" />
+		<DependedModule Id="Bannerlord.MBOptionScreen" DependentVersion="v$mcmversion$" />
 		<DependedModule Id="Native" DependentVersion="$gameversion$" />
 		<DependedModule Id="SandBoxCore" DependentVersion="$gameversion$" />
 		<DependedModule Id="Sandbox" DependentVersion="$gameversion$" />
@@ -19,6 +20,7 @@
 	</DependedModules>
 	<DependedModuleMetadatas>
 		<DependedModuleMetadata id="Bannerlord.Harmony" order="LoadBeforeThis" version="v$harmonyversion$" />
+		<DependedModuleMetadata id="Bannerlord.MBOptionScreen" order="LoadBeforeThis" version="v$mcmversion$" />
 		<DependedModuleMetadata id="Native" order="LoadBeforeThis" version="$gameversion$.*" />
 		<DependedModuleMetadata id="SandBoxCore" order="LoadBeforeThis" version="$gameversion$.*" />
 		<DependedModuleMetadata id="Sandbox" order="LoadBeforeThis" version="$gameversion$.*" />
@@ -36,6 +38,19 @@
 			<Tags>
 				<Tag key="LoaderFilter" value ="$moduleid$.*.dll" />
 			</Tags>
+		</SubModule>
+		<!-- MCM -->
+		<SubModule>
+			<Name value="MCMv5" />
+			<DLLName value="MCMv5.dll" />
+			<SubModuleClassType value="MCM.MCMSubModule" />
+			<Tags />
+		</SubModule>
+		<SubModule>
+			<Name value="MCMv5 Basic Implementation" />
+			<DLLName value="MCMv5.dll" />
+			<SubModuleClassType value="MCM.Internal.MCMImplementationSubModule" />
+			<Tags />
 		</SubModule>
 	</SubModules>
 </Module>

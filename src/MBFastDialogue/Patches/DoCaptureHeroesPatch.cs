@@ -23,7 +23,7 @@ namespace MBFastDialogue.Patches
 
             if (
                 FastDialogueSubModule.Instance?.Running != true
-                || FastDialogueSubModule.Instance?.Settings.IsFastHeroCaptureEnabled != true
+                || !Settings.Instance!.IsFastHeroCaptureEnabled
                 || behavior == null
                 || behavior.NativeConversationEncounter == __instance
             )
